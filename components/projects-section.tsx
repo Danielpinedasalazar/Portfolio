@@ -81,6 +81,17 @@ const projects = [
     category: 'AI & Healthcare',
     wide: true,
   },
+  {
+    title: 'Data Engineering Zoomcamp',
+    description:
+      "Coursework for DataTalksClub's Data Engineering Zoomcamp. Module 1 containerizes a NY taxi data pipeline with Docker and Postgres, then provisions the same GCP infrastructure (BigQuery, GCS) as code with Terraform. More modules added as the course progresses.",
+    image: '/project-4.svg',
+    technologies: ['Docker', 'PostgreSQL', 'Terraform', 'GCP', 'BigQuery', 'SQL', 'Python'],
+    live: 'https://github.com/DataTalksClub/data-engineering-zoomcamp',
+    github: 'https://github.com/Danielpinedasalazar/data-engineering-zoomcamp.git',
+    category: 'Data Engineering',
+    wide: false,
+  },
 ];
 
 const mlProjects = [
