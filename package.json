@@ -13,23 +13,22 @@
     "@radix-ui/react-slot": "1.1.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "framer-motion": "12.23.6",
     "lucide-react": "0.454.0",
     "next": "15.2.8",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "tailwind-merge": "2.6.0"
   },
   "devDependencies": {
-    "@types/node": "^22",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "10.4.21",
-    "eslint": "^9",
+    "@types/node": "22.19.3",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "autoprefixer": "10.4.23",
+    "eslint": "9.39.1",
     "eslint-config-next": "15.2.8",
     "postcss": "8.5.6",
-    "tailwindcss": "3.4.17",
-    "typescript": "5.8.3"
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
   },
   "packageManager": "pnpm@10.12.1+sha512.f0dda8580f0ee9481c5c79a1d927b9164f2c478e90992ad268bbb2465a736984391d6333d2c327913578b2804af33474ca554ba29c04a8b13060a717675ae3ac"
 }
