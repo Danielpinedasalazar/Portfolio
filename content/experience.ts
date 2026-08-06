@@ -6,7 +6,7 @@ export const experience: ExperienceEntry[] = [
     company: "APPU",
     role: "Full-Stack Engineer",
     start: "2024-01",
-    period: "2024 — Present",
+    period: "2025 - 2026",
     summary:
       "Multi-module POS and e-commerce platform for institutional cafeterias, running on AWS ECS Fargate and provisioned as code.",
     highlights: [
@@ -37,7 +37,7 @@ export const experience: ExperienceEntry[] = [
     role: "Full-Stack Engineer",
     start: "2024-01",
     end: "2024-12",
-    period: "2024",
+    period: "2026",
     summary:
       "Motorcycle credit platform covering inventory, loan origination, customer validation, portfolio tracking and payments.",
     highlights: [

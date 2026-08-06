@@ -24,7 +24,7 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-3 opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-3" />
             </span>
-            Open to Data Engineering roles
+            Open to Data Engineering and Software Engineering roles
           </p>
 
           <h1 className="text-balance text-[2.6rem] font-semibold leading-[1.05] tracking-display text-text-1 sm:text-5xl lg:text-6xl">
