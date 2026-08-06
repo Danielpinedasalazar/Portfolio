@@ -8,6 +8,7 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
+            index="03"
             eyebrow="Stack"
             title="What I reach for"
             description="Ordered by where I spend my time, not by how the logos look. Everything here appears in shipped work."
@@ -30,7 +31,10 @@ export function SkillsSection() {
 
                 <ul className="mt-4 space-y-2">
                   {group.items.map((item) => (
-                    <li key={item} className="text-sm text-text-3">
+                    <li
+                      key={item}
+                      className="font-mono text-[13px] leading-relaxed text-text-3"
+                    >
                       {item}
                     </li>
                   ))}

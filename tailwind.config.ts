@@ -45,6 +45,13 @@ const config: Config = {
 
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+
+      letterSpacing: {
+        /* Display sizes need negative tracking to stay optically even. */
+        display: "-0.028em",
+        label: "0.14em",
       },
 
       borderRadius: {

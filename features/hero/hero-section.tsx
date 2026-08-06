@@ -19,15 +19,15 @@ export function HeroSection() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div>
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line-2 bg-surface-1 px-3.5 py-1.5 text-xs text-text-2">
+          <p className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line-2 bg-surface-1 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-label text-text-3">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-3 opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-3" />
             </span>
-            Open to Data Engineering roles and internships
+            Open to Data Engineering roles
           </p>
 
-          <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-text-1 sm:text-5xl lg:text-6xl">
+          <h1 className="text-balance text-[2.6rem] font-semibold leading-[1.05] tracking-display text-text-1 sm:text-5xl lg:text-6xl">
             I build the systems
             <br />
             data moves through.
@@ -74,8 +74,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="order-first lg:order-last">
-          <div className="relative mx-auto w-52 sm:w-60 lg:w-full lg:max-w-[300px]">
+        {/*
+          On mobile the portrait used to sit above everything, so the entire
+          first screen was a photo and the headline started below the fold.
+          Text leads now; the portrait follows and carries less weight.
+        */}
+        <div className="lg:order-last">
+          <div className="relative mx-auto w-40 sm:w-48 lg:w-full lg:max-w-[300px]">
             <div
               aria-hidden="true"
               className="absolute -inset-6 rounded-full bg-brand/20 blur-[60px]"

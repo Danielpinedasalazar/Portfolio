@@ -33,7 +33,7 @@ export function LocalTime() {
   if (!time) return null;
 
   return (
-    <span className="tabular-nums text-text-4">
+    <span className="font-mono text-xs text-text-4">
       <span className="sr-only">Local time for Daniel: </span>
       {time} COT
     </span>

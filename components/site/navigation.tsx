@@ -3,11 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks, siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 import { LocalTime } from "./local-time";
+import { useActiveSection } from "./use-active-section";
+
+const sectionIds = navLinks.map((link) => link.href.slice(1));
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
+  const active = useActiveSection(sectionIds);
 
   /**
    * Scroll progress writes a CSS custom property through a ref instead of
@@ -70,17 +75,35 @@ export function Navigation() {
             {siteConfig.name}
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="text-sm text-text-3 transition-colors duration-fast hover:text-text-1"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+          <ul className="hidden items-center gap-7 md:flex">
+            {navLinks.map((link) => {
+              const isActive = active === link.href.slice(1);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "relative py-1 font-mono text-xs uppercase tracking-label transition-colors duration-base",
+                      isActive
+                        ? "text-text-1"
+                        : "text-text-4 hover:text-text-2",
+                    )}
+                  >
+                    {link.label}
+                    {/* Marks position rather than decorating hover — it is the
+                        one piece of nav state a long single page actually needs. */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-brand-3 transition-transform duration-base ease-out",
+                        isActive ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-4">

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -12,6 +12,18 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
+});
+
+/**
+ * Carries every technical signal: stack names, section labels, dates and
+ * figures. Separating them from prose is what stops a list of technologies
+ * from reading like more sentence, and it is the site's main typographic
+ * device — appropriate for someone whose work is pipelines and infrastructure.
+ */
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 const title = `${siteConfig.name} — ${siteConfig.role}`;
@@ -59,6 +71,17 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * The site is deliberately dark-only, so it declares that rather than leaving
+ * the browser to guess: `colorScheme` makes native scrollbars, form controls
+ * and the pull-to-refresh surface match instead of flashing white, and
+ * `themeColor` tints mobile browser chrome to the page background.
+ */
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#050510",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -66,7 +89,11 @@ export default function RootLayout({
   // inline script below adds `js` to the class list before React hydrates, so
   // server and client markup differ here by design.
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/*
           Marks that scripting is available before first paint, which is what

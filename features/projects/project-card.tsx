@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
+import { TechList } from "@/components/tech-list";
 import type { Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -14,54 +15,75 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl border border-line-1 bg-surface-1 transition-colors duration-base hover:border-line-2 hover:bg-surface-2",
-        isFeatured && "lg:flex-row",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-1 bg-surface-1 transition-colors duration-base hover:border-line-2 hover:bg-surface-2",
+        isFeatured && "lg:flex-row lg:items-start lg:gap-0",
       )}
     >
-      <div
-        className={cn(
-          "relative shrink-0 overflow-hidden bg-surface-2",
-          isFeatured ? "lg:w-[46%]" : "",
-        )}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          sizes={
-            isFeatured
-              ? "(max-width: 1024px) 100vw, 40vw"
-              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          }
-          className={cn(
-            "w-full object-cover object-top transition-transform duration-slow ease-out group-hover:scale-[1.03]",
-            isFeatured ? "h-52 lg:h-full" : "h-44",
-          )}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-bg/60 to-transparent"
-        />
-        <span className="absolute left-3 top-3 rounded-md border border-line-2 bg-bg/70 px-2 py-0.5 text-[11px] text-text-2 backdrop-blur-sm">
-          {project.category}
-        </span>
+      {/* A hairline that warms on hover — the whole card responds, without
+          anything moving. Motion on hover is what makes a grid feel restless. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-3/0 to-transparent transition-colors duration-slow group-hover:via-brand-3/40"
+      />
+
+      <div className={cn("shrink-0 p-3", isFeatured && "lg:w-[42%]")}>
+        {/*
+          The screenshot sits in an inset frame at a fixed aspect instead of
+          stretching to the card's height. Previously the image column matched
+          the text height, so object-cover showed a vertical sliver of a wide
+          dashboard — unreadable and accidental-looking.
+        */}
+        <div className="relative overflow-hidden rounded-xl border border-line-1 bg-bg">
+          <div
+            className={cn(
+              "relative",
+              isFeatured ? "aspect-[16/10]" : "aspect-[16/9]",
+            )}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes={
+                isFeatured
+                  ? "(max-width: 1024px) 92vw, 42vw"
+                  : "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+              }
+              className="object-cover object-left-top transition-transform duration-slow ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+          <span className="absolute left-2.5 top-2.5 rounded border border-line-2 bg-bg/80 px-2 py-1 font-mono text-[10px] uppercase tracking-label text-text-3 backdrop-blur-sm">
+            {project.category}
+          </span>
+        </div>
+
+        {/*
+          On featured cards the outcome sits under the screenshot rather than
+          at the end of the prose. It gives the image column real content —
+          otherwise a 16:10 frame beside a tall narrative left a large dead
+          area — and pairs the result with the thing it produced.
+        */}
+        {isFeatured && project.outcome ? (
+          <p className="mt-3 hidden border-l border-brand-3/50 bg-surface-1 py-2.5 pl-4 pr-3 text-pretty text-sm leading-relaxed text-text-2 lg:block">
+            {project.outcome}
+          </p>
+        ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-balance text-lg font-semibold leading-snug text-text-1">
+      <div className="flex flex-1 flex-col p-6 pt-3 lg:pt-6">
+        <h3 className="text-balance text-lg font-semibold leading-snug tracking-display text-text-1">
           {project.title}
         </h3>
-        <p className="mt-2 text-pretty text-sm leading-relaxed text-text-2">
+        <p className="mt-2 max-w-[62ch] text-pretty text-sm leading-relaxed text-text-2">
           {project.tagline}
         </p>
 
         {project.problem ? (
-          <div className="mt-5">
-            <h4 className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-4">
-              The problem
+          <div className="mt-6">
+            <h4 className="font-mono text-[10px] uppercase tracking-label text-text-4">
+              Problem
             </h4>
-            <p className="mt-1.5 text-pretty text-sm leading-relaxed text-text-3">
+            <p className="mt-2 max-w-[62ch] text-pretty text-sm leading-relaxed text-text-3">
               {project.problem}
             </p>
           </div>
@@ -69,53 +91,57 @@ export function ProjectCard({ project }: { project: Project }) {
 
         {project.decisions?.length ? (
           <div className="mt-5">
-            <h4 className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-4">
+            <h4 className="font-mono text-[10px] uppercase tracking-label text-text-4">
               Decisions
             </h4>
-            <ul className="mt-2 space-y-2">
+            <ul className="mt-2.5 space-y-2.5">
               {project.decisions.map((decision) => (
                 <li
                   key={decision}
-                  className="flex gap-2.5 text-sm leading-relaxed text-text-3"
+                  className="flex gap-3 text-sm leading-relaxed text-text-3"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-[9px] h-px w-2.5 shrink-0 bg-brand-3/60"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-3/70"
                   />
-                  <span className="text-pretty">{decision}</span>
+                  <span className="max-w-[58ch] text-pretty">{decision}</span>
                 </li>
               ))}
             </ul>
           </div>
         ) : null}
 
+        {/* Hidden on large screens for featured cards, where it renders beside
+            the screenshot instead. */}
         {project.outcome ? (
-          <p className="mt-5 border-l-2 border-brand-3/40 pl-3 text-pretty text-sm leading-relaxed text-text-2">
+          <p
+            className={cn(
+              "mt-6 border-l border-brand-3/50 bg-surface-1 py-2 pl-4 pr-3 text-pretty text-sm leading-relaxed text-text-2",
+              isFeatured && "lg:hidden",
+            )}
+          >
             {project.outcome}
           </p>
         ) : null}
 
-        <ul className="mt-6 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-md border border-line-1 bg-surface-2 px-2 py-0.5 text-xs text-text-3"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
+        <TechList
+          items={project.stack}
+          label={`Stack for ${project.title}`}
+          className="mt-6"
+        />
 
-        <div className="mt-6 flex flex-wrap items-center gap-4 pt-1">
+        <div className="mt-auto flex flex-wrap items-center gap-5 pt-6">
           {links.live ? (
             <a
               href={links.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-text-1 transition-colors duration-fast hover:text-brand-3"
+              className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-text-1"
             >
-              {links.liveLabel ?? "Live demo"}
-              <ArrowUpRight className="h-4 w-4" />
+              <span className="border-b border-brand-3/30 pb-0.5 transition-colors duration-fast group-hover/link:border-brand-3">
+                {links.liveLabel ?? "Live demo"}
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-brand-3 transition-transform duration-fast group-hover/link:-translate-y-px group-hover/link:translate-x-px" />
               <span className="sr-only">— {project.title}</span>
             </a>
           ) : null}
@@ -125,7 +151,7 @@ export function ProjectCard({ project }: { project: Project }) {
               href={links.repo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-text-3 transition-colors duration-fast hover:text-text-1"
+              className="inline-flex items-center gap-1.5 text-sm text-text-4 transition-colors duration-fast hover:text-text-1"
             >
               <Github className="h-4 w-4" />
               Source

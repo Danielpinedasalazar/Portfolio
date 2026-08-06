@@ -36,11 +36,37 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
+
+        /*
+          Anything already scrolled past appears with no transition. Animating
+          content the visitor has conceptually moved beyond is meaningless, and
+          it would otherwise play unseen and be caught mid-flight if they
+          scrolled back within the transition duration.
+        */
+        if (entry.boundingClientRect.bottom < 0) {
+          el.style.transition = "none";
+        }
+
         el.dataset.revealed = "true";
         // Reveal once. Re-animating on scroll-back is the tell of a template.
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+      {
+        /*
+          The top margin extends the observation root far above the viewport,
+          so any element the visitor has already scrolled past counts as
+          intersecting and is revealed immediately. Without it, arriving by
+          deep link, refreshing mid-page or restoring scroll leaves everything
+          above the landing position stranded at opacity 0 — a plain
+          "0px" top margin never fires for elements that go from below the
+          fold to above it without the intersection ratio crossing a threshold.
+
+          The negative bottom margin still holds back content below the fold so
+          it animates in on approach.
+        */
+        rootMargin: "9999px 0px -8% 0px",
+        threshold: 0.1,
+      },
     );
 
     observer.observe(el);

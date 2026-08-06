@@ -1,6 +1,7 @@
 import { experience } from "@/content/experience";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { TechList } from "@/components/tech-list";
 
 export function ExperienceSection() {
   return (
@@ -8,6 +9,7 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
+            index="01"
             eyebrow="Experience"
             title="Production systems, end to end"
             description="Two platforms where I owned the data layer — from schema design through deployment."
@@ -28,7 +30,7 @@ export function ExperienceSection() {
                     </div>
                     <time
                       dateTime={role.start}
-                      className="shrink-0 text-sm tabular-nums text-text-4"
+                      className="shrink-0 font-mono text-xs text-text-4"
                     >
                       {role.period}
                     </time>
@@ -53,16 +55,11 @@ export function ExperienceSection() {
                     ))}
                   </ul>
 
-                  <ul className="mt-6 flex flex-wrap gap-1.5">
-                    {role.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded-md border border-line-1 bg-surface-2 px-2 py-0.5 text-xs text-text-3"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                  <TechList
+                    items={role.stack}
+                    label={`Stack at ${role.company}`}
+                    className="mt-6"
+                  />
                 </article>
               </Reveal>
             </li>

@@ -36,7 +36,7 @@ export function ContactSection() {
                 <CopyEmailButton />
               </div>
 
-              <p className="mt-6 select-all text-sm tabular-nums text-text-4">
+              <p className="mt-6 select-all font-mono text-sm text-text-4">
                 {siteConfig.email}
               </p>
             </div>
