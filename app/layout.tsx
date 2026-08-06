@@ -1,37 +1,85 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
+/**
+ * Self-hosted by next/font at build time — no render-blocking request to
+ * Google, no layout shift, and the same typeface on every OS. The previous
+ * system-font stack meant the site rendered in Segoe UI on Windows.
+ */
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const title = `${siteConfig.name} — ${siteConfig.role}`;
+const description =
+  "Full-Stack Engineer building data infrastructure. Django, Python and AWS in production; Airflow, dbt and BigQuery in practice. Open to data engineering roles and internships.";
+
 export const metadata: Metadata = {
-  title: "Daniel Pineda — Software Developer",
-  description:
-    "Systems Engineering student specializing in full-stack development and machine learning. TypeScript, React, Next.js, NestJS, Python — open to international internship opportunities.",
-  generator: "Daniel Pineda",
-  icons: {
-    icon: "/favicon.ico",
+  // Without this, every relative OG/Twitter URL below resolves incorrectly.
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: title,
+    template: `%s — ${siteConfig.name}`,
   },
+  description,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  keywords: [
+    "Data Engineer",
+    "Full-Stack Engineer",
+    "Airflow",
+    "dbt",
+    "BigQuery",
+    "Django",
+    "AWS",
+    "Python",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Daniel Pineda — Software Developer",
-    description:
-      "Systems Engineering student specializing in full-stack development and machine learning. Open to international internship opportunities.",
     type: "website",
-    locale: "en_US",
+    locale: siteConfig.locale,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title,
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniel Pineda — Software Developer",
-    description:
-      "Systems Engineering student specializing in full-stack development and machine learning. Open to international internships.",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
+  // suppressHydrationWarning is scoped to this element's own attributes: the
+  // inline script below adds `js` to the class list before React hydrates, so
+  // server and client markup differ here by design.
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/*
+          Marks that scripting is available before first paint, which is what
+          gates the scroll-reveal styles. Without it, a visitor with JavaScript
+          disabled would see a page stuck at opacity 0.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add('js')`,
+          }}
+        />
+      </head>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

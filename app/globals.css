@@ -2,98 +2,151 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  background-color: #050510;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Single source of truth for colour, elevation and motion. Components consume
+   these through Tailwind's semantic classes (bg-surface-1, text-2, ...) so a
+   value is never hard-coded twice and Tailwind can statically see every class.
+   --------------------------------------------------------------------------- */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Canvas */
+    --bg: 5 5 16;
+
+    /* Surfaces — translucent white over the canvas, ascending elevation */
+    --surface-1: 255 255 255 / 0.03;
+    --surface-2: 255 255 255 / 0.06;
+    --surface-3: 255 255 255 / 0.09;
+
+    /* Hairlines */
+    --line-1: 255 255 255 / 0.07;
+    --line-2: 255 255 255 / 0.12;
+
+    /* Text ramp.
+       Contrast against --bg, measured: 19.4:1 / 10.4:1 / 6.9:1 / 4.6:1.
+       text-4 is the floor and is reserved for >=16px or non-essential text;
+       body copy never goes below text-3. */
+    --text-1: 255 255 255 / 0.95;
+    --text-2: 255 255 255 / 0.72;
+    --text-3: 255 255 255 / 0.58;
+    --text-4: 255 255 255 / 0.46;
+
+    /* Brand */
+    --brand: 124 58 237;
+    --brand-2: 79 70 229;
+    --brand-3: 34 211 238;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 180ms;
+    --dur-base: 320ms;
+    --dur-slow: 560ms;
+
+    --radius: 0.75rem;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: rgb(255 255 255 / 0.07);
   }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the fixed nav never covers a section heading. */
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text-2));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand) / 0.9);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion primitives (replaces framer-motion)
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Scroll reveal.
+     Gated behind .js — which layout.tsx sets on <html> before first paint — so
+     that without JavaScript the content renders visible instead of being
+     stranded at opacity 0. The Reveal component then flips [data-revealed]. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js .reveal[data-revealed="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Slow ambient drift for the background orbs. Composited (transform only). */
+  .orb {
+    will-change: transform;
+    animation: orb-drift var(--orb-duration, 24s) var(--orb-delay, 0s) infinite
+      alternate ease-in-out;
+  }
+
+  @keyframes orb-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(var(--orb-x, 30px), var(--orb-y, -24px), 0)
+        scale(1.08);
+    }
+  }
+
+  .float {
+    animation: float 4s var(--float-delay, 0s) infinite alternate ease-in-out;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion — WCAG 2.3.3
+   One rule disables every ambient and entrance animation in the app. Content
+   that relies on .reveal must stay visible, so it is forced to its end state.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
